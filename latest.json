@@ -1,9 +1,9 @@
 {
   "version": "1.3.8",
   "url": "https://ghfast.top/https://github.com/Haotische/score-insight/releases/download/v1.3.8/ScoreInsight-Setup-1.3.8.exe",
-  "sha256": "68bdbe4dd14704f845397814e11a3081f14c6cd68a3134372586d579c79c1fc2",
-  "size": 271271656,
+  "sha256": "2d61e89fef8301ed3d3a6991ba2ddbf12a01894bc417ffe565a5df4d1ee34598",
+  "size": 259944609,
   "notes": "成绩洞察 v1.3.8（自 v1.3.2 以来的累积更新）\n\n- 优化导航栏拖动效果，改为液态胶囊效果（v1.3.4）\n- v1.3.5–v1.3.8 的多项改进与修复\n",
-  "published_at": "2026-12-09T13:33:40+00:00",
+  "published_at": "2026-12-10T13:24:05+00:00",
   "developer": "Haotische"
 }
