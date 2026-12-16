@@ -1,0 +1,59 @@
+name: merge-release-parts
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {required: true, type: string}
+      filename: {required: true, type: string}
+      sha256: {required: false, type: string, default: ""}
+      prev_tag: {required: false, type: string, default: ""}
+      prev_filename: {required: false, type: string, default: ""}
+      part_count: {required: false, type: string, default: ""}
+  push:
+    branches: [main]
+    paths: [".github/workflows/merge-release-parts.yml"]
+permissions:
+  contents: write
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || 'v2.1.0' }}
+          FILENAME: ${{ inputs.filename || 'ScoreInsight-Setup-2.1.0.exe' }}
+          SHA256: ${{ inputs.sha256 || '70a6f9912e84801c11fe052c94932c5496d7f1c0cf3c693947ab423bea3d8c90' }}
+          PREV_TAG: ${{ inputs.prev_tag || '' }}
+          PREV_FILENAME: ${{ inputs.prev_filename || '' }}
+          PART_COUNT: ${{ inputs.part_count || '' }}
+        run: |
+          set -euo pipefail
+          mkdir -p parts
+          if [ -n "$PREV_TAG" ]; then
+            gh release download "$PREV_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$PREV_FILENAME" --dir prev
+            split -b 16777216 -d -a 2 "prev/$PREV_FILENAME" "parts/$FILENAME.part"
+            if [ -n "$PART_COUNT" ]; then
+              ls parts | sort | tail -n +$((PART_COUNT + 1)) | while read -r f; do rm "parts/$f"; done
+            fi
+          fi
+          assets=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          if echo "$assets" | grep -q "^$FILENAME\.part"; then
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$FILENAME.part*" --dir incoming
+            cp incoming/* parts/
+          elif [ -z "$PREV_TAG" ]; then
+            echo "no parts for $FILENAME on $TAG, nothing to merge"
+            exit 0
+          fi
+          count=$(ls parts | wc -l)
+          if [ -n "$PART_COUNT" ] && [ "$count" -ne "$PART_COUNT" ]; then
+            echo "part count $count != expected $PART_COUNT"
+            exit 1
+          fi
+          cat parts/"$FILENAME".part* > "$FILENAME"
+          ls -l "$FILENAME"
+          if [ -n "$SHA256" ]; then echo "$SHA256  $FILENAME" | sha256sum -c -; fi
+          gh release upload "$TAG" "$FILENAME" --repo "$GITHUB_REPOSITORY" --clobber
+          for name in $assets; do
+            case "$name" in
+              "$FILENAME".part*) gh release delete-asset "$TAG" "$name" --repo "$GITHUB_REPOSITORY" --yes ;;
+            esac
+          done
