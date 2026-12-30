@@ -8,9 +8,6 @@ on:
       prev_tag: {required: false, type: string, default: ""}
       prev_filename: {required: false, type: string, default: ""}
       part_count: {required: false, type: string, default: ""}
-  push:
-    branches: [main]
-    paths: [".github/workflows/merge-release-parts.yml"]
 permissions:
   contents: write
 jobs:
@@ -19,12 +16,12 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag || 'v2.1.0' }}
-          FILENAME: ${{ inputs.filename || 'ScoreInsight-Setup-2.1.0.exe' }}
-          SHA256: ${{ inputs.sha256 || '70a6f9912e84801c11fe052c94932c5496d7f1c0cf3c693947ab423bea3d8c90' }}
-          PREV_TAG: ${{ inputs.prev_tag || '' }}
-          PREV_FILENAME: ${{ inputs.prev_filename || '' }}
-          PART_COUNT: ${{ inputs.part_count || '' }}
+          TAG: ${{ inputs.tag }}
+          FILENAME: ${{ inputs.filename }}
+          SHA256: ${{ inputs.sha256 }}
+          PREV_TAG: ${{ inputs.prev_tag }}
+          PREV_FILENAME: ${{ inputs.prev_filename }}
+          PART_COUNT: ${{ inputs.part_count }}
         run: |
           set -euo pipefail
           mkdir -p parts
