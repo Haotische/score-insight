@@ -1,9 +1,9 @@
 {
   "version": "2.1.3",
-  "url": "https://xsadwsd.kdns.fr/https://github.com/Haotische/score-insight/releases/download/v2.1.3/ScoreInsight-Setup-2.1.3.exe",
-  "sha256": "6ea6e5076e9bc757dd8e965a31dccb6400ce7b810efc2cee078622c547195250",
-  "size": 278224080,
-  "notes": "# 成绩洞察 v2.1.3\n\n- 本机成绩识别更准：支持裸分/赋分简写、年排班排简写和备注排名，总分对不上会提醒核对。\n- 更新下载更快更稳：多线下载、自动选最快线路、断点续传，网络中断自动重试。\n- 自动检查更新失败不再弹窗打扰。",
-  "published_at": "2027-01-01T01:39:42+00:00",
+  "url": "https://xsadwsd.kdns.fr/https://github.com/Haotische/score-insight/releases/download/v2.1.3/ScoreInsight-Setup-2.1.3-delta.exe",
+  "sha256": "2dc652041a8ba78d322e7fb04d26b235e4b1a551543f850a6401fa3b4aaa3de4",
+  "size": 43470272,
+  "notes": "# 成绩洞察 v2.1.3\n\n- 本机成绩识别更准：支持裸分/赋分简写、年排班排简写和备注排名，总分对不上会提醒核对。\n- 更新下载更快更稳：多线下载、自动选最快线路、断点续传，网络中断自动重试。\n- 自动检查更新失败不再弹窗打扰。\n- 更新包大幅变小，旧版更新下载更快。",
+  "published_at": "2027-01-02T12:07:28+00:00",
   "developer": "Haotische"
 }
